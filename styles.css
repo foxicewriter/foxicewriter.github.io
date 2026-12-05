@@ -1156,3 +1156,47 @@ body { font-size: 1.0625rem; }
 .credits li { margin: 0 0 5px; }
 .credits a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(138,43,29,.5); }
 .credits a:hover { color: var(--red); }
+
+/* ============================================================
+   Refinement layer (December): same paper, tidier reading
+   ============================================================ */
+
+/* about: the themes card runs across the top like an index card, so the stories get the full width */
+.about-grid { grid-template-columns: minmax(0, 1fr); gap: 60px; }
+.about .themes { position: relative; top: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px 44px; padding: 32px 36px 28px; }
+.about .themes h2 { margin: 0; }
+.about .themes ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 28px; }
+.story-photo img { height: auto; }
+.story { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; }
+.story--flip { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.story-copy { max-width: 36em; }
+.story-copy h3 { font-size: 28px; margin-bottom: 12px; }
+@media (max-width: 900px) {
+  .about .themes { grid-template-columns: 1fr; }
+  .about .themes ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .story, .story--flip { grid-template-columns: 1fr; gap: 20px; }
+  .story--flip .story-photo { order: 0; }
+}
+
+/* the tab for the section you are reading is the only one marked: pressed into the bar, red ink */
+@media (min-width: 761px) {
+  .nav .nav-cta { --sheet: #f6ebd8; color: var(--ink); }
+  .nav a.is-here, .nav a.is-here:not(.nav-cta) { --sheet: #e8d2b0; color: var(--red); translate: 0 2px; }
+}
+
+/* typed labels read in sentence case, not tracked capitals */
+.hello { text-transform: none; letter-spacing: .02em; font-size: 17px; }
+.stamp { text-transform: none; letter-spacing: .01em; font-size: 14px; }
+.slip-kicker, .reader-kicker { text-transform: none; letter-spacing: .02em; font-size: 13.5px; }
+.gsheet h3, .gs-kicker, .credits h3 { text-transform: none; letter-spacing: .02em; font-size: 15px; }
+.gs-facts dt { text-transform: none; letter-spacing: .02em; font-size: 13px; }
+
+/* texts: the writing sits on the ruled lines, and every card ends with its chapter link */
+.notes { align-items: stretch; }
+.note-card { display: flex; flex-direction: column; padding: 20px 26px 22px; }
+.note-no, .note-card h3, .note-card p, .note-more { line-height: 32px; }
+.note-card h3 { margin: 0; }
+.note-card p { margin: 0 0 32px; }
+.note-more { margin-top: auto; }

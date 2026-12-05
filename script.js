@@ -59,7 +59,11 @@ const navLinks = $$('.nav a');
 const navTargets = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
 if ('IntersectionObserver' in window) {
   const nio = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) navLinks.forEach((a) => a.classList.toggle('is-here', a.getAttribute('href') === `#${e.target.id}`));
+    if (e.isIntersecting) navLinks.forEach((a) => {
+      const here = a.getAttribute('href') === `#${e.target.id}`;
+      a.classList.toggle('is-here', here);
+      if (here) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
   }), { rootMargin: '-40% 0px -55% 0px' });
   navTargets.forEach((t) => nio.observe(t));
 }
